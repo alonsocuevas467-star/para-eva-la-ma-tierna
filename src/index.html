@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Eva ✨</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #fff5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 { color: #d81b60; font-size: 24px; }
+        p { color: #555; line-height: 1.5; margin-bottom: 20px; }
+
+        .meme-container {
+            height: 250px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        img {
+            max-height: 100%;
+            max-width: 100%;
+            border-radius: 15px;
+            display: none;
+        }
+
+        img.active {
+            display: block;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        #btnSi { background-color: #4caf50; color: white; }
+        #btnNo { background-color: #f44336; color: white; }
+
+        #success {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="content">
+            <h1>Perdón, Eva... 🥺</h1>
+            <p>No supe medir mis palabras y me siento mal por eso. Sabes que me la paso increíble contigo y te quiero mucho.</p>
+            
+            <div class="meme-container">
+                <img id="meme1" src="https://i.postimg.cc/jDpTw44k/1688350739711.png" class="active">
+                <img id="meme2" src="https://i.postimg.cc/CR30Bssr/417863e2d0b0c8d69204434dc45ef7d8.jpg">
+                <img id="meme3" src="https://i.postimg.cc/sMQygN7h/16865944.jpg">
+            </div>
+
+            <h3>¿Me perdonas?</h3>
+            
+            <div class="buttons">
+                <button id="btnSi" onclick="perdonado()">SÍ</button>
+                <button id="btnNo" onclick="cambiarMeme()">NO</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <img src="https://i.postimg.cc/pmhxL6KM/happy-catto-cats.gif" style="display:block; margin: 0 auto 20px auto;">
+            <h2 style="color: #d81b60;">¡Sabía que me ibas a perdonar! 😍</h2>
+            <p style="font-weight: bold; font-size: 20px;">TKM, Eva.</p>
+        </div>
+    </div>
+
+    <script>
+        const ids = ['meme1', 'meme2', 'meme3'];
+        let actual = 0;
+
+        function cambiarMeme() {
+            // Cambiar imagen
+            document.getElementById(ids[actual]).classList.remove('active');
+            actual = (actual + 1) % ids.length;
+            document.getElementById(ids[actual]).classList.add('active');
+
+            // Efecto divertido: Encoger el NO y crecer el SÍ
+            const btnNo = document.getElementById('btnNo');
+            const btnSi = document.getElementById('btnSi');
+            
+            let tamNo = parseFloat(window.getComputedStyle(btnNo).fontSize);
+            let tamSi = parseFloat(window.getComputedStyle(btnSi).fontSize);
+
+            if (tamNo > 8) {
+                btnNo.style.fontSize = (tamNo - 2) + "px";
+                btnSi.style.fontSize = (tamSi + 3) + "px";
+                btnSi.style.padding = "15px 35px";
+            } else {
+                btnNo.style.display = 'none';
+            }
+        }
+
+        function perdonado() {
+            document.getElementById('content').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
